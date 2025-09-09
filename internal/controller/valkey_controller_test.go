@@ -21,7 +21,6 @@ package controller
 
 import (
 	"context"
-
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"k8s.io/apimachinery/pkg/api/errors"
@@ -54,7 +53,7 @@ var _ = Describe("Valkey Controller", func() {
 						Name:      resourceName,
 						Namespace: "default",
 					},
-					// TODO(user): Specify other spec details if needed.
+					Spec: valkey.Spec,
 				}
 				Expect(k8sClient.Create(ctx, resource)).To(Succeed())
 			}
@@ -63,12 +62,17 @@ var _ = Describe("Valkey Controller", func() {
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
 			resource := &hyperspikeiov1.Valkey{}
+			typeNamespacedName := types.NamespacedName{
+				Name:      resourceName,
+				Namespace: "default", // TODO(user):Modify as needed
+			}
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 
 			By("Cleanup the specific resource instance Valkey")
 			Expect(k8sClient.Delete(ctx, resource)).To(Succeed())
 		})
+
 		It("should successfully reconcile the resource", func() {
 			By("Reconciling the created resource")
 			controllerReconciler := &ValkeyReconciler{

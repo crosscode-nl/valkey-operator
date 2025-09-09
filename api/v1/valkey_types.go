@@ -75,6 +75,26 @@ type ValkeySpec struct {
 	// +optional
 	Storage *corev1.PersistentVolumeClaim `json:"storage,omitempty"`
 
+	// ConfSave - configuration file save option: see Valkey documentation
+	// +kubebuilder:default:="900 1 300 10 60 10000"
+	// +optional
+	ConfSave *string `json:"confSave,omitempty"`
+
+	// ConfReplicaServeStaleData - configuration file serve stale data option: see Valkey documentation
+	// +kubebuilder:default:=true
+	// +optional
+	ConfReplicaServeStaleData *bool `json:"confReplicaServeStaleData,omitempty"`
+
+	// ConfMaxMemoryPolicy - configuration file maxmemory-policy option: see Valkey documentation
+	// +kubebuilder:default:="noeviction"
+	// +kubebuilder:validation:Enum=volatile-lru;allkeys-lru;volatile-lfu;allkeys-lfu;volatile-random;allkeys-random;volatile-ttl;noeviction
+	// +optional
+	ConfMaxMemoryPolicy *string `json:"confMaxMemoryPolicy,omitempty"`
+
+	// ConfMaxMemory - configuration file maxmemory option: see Valkey documentation
+	// +optional
+	ConfMaxMemory *int64 `json:"confMaxMemory,omitempty"`
+
 	// Resources requirements and limits for the Valkey Server container
 	// +optional
 	Resources *corev1.ResourceRequirements `json:"resources,omitempty"`
